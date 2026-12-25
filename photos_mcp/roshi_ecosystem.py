@@ -142,6 +142,14 @@ def ensure_canonical_hostname_viable(*, hostname: str = CANONICAL_HOSTNAME, port
     }
 
 
+def _ecosystem_notifications_suppressed() -> bool:
+    if os.environ.get("ROSHI_GOOGLE_PHOTOS_ALLOW_TEST_EVENTS") == "1":
+        return False
+    if os.environ.get("ROSHI_GOOGLE_PHOTOS_DISABLE_ECOSYSTEM") == "1":
+        return True
+    return bool(os.environ.get("PYTEST_CURRENT_TEST"))
+
+
 def publish_agent_board_event(
     *,
     topic: str,
@@ -149,6 +157,8 @@ def publish_agent_board_event(
     body: str,
     priority: str = "normal",
 ) -> bool:
+    if _ecosystem_notifications_suppressed():
+        return False
     res = _http_json(
         "POST",
         f"{AGENT_BOARD_URL}/api/messages",
@@ -167,6 +177,8 @@ def publish_agent_board_event(
 
 
 def speak_alert(message: str) -> bool:
+    if _ecosystem_notifications_suppressed():
+        return False
     res = _http_json(
         "POST",
         f"{SPEECH_DAEMON_URL}/api/v1/notify",

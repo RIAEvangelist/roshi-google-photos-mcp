@@ -90,13 +90,35 @@ def test_dashboard_http_security_headers_dns_rebinding_csrf_and_mcp_opt_in(tmp_p
             data = json.loads(resp.read().decode("utf-8"))
             assert data["service_id"] == "roshi-google-photos-mcp"
 
-        # Untrusted Host blocked (DNS rebinding protection)
+        # Untrusted Host blocked with canonical 421 Misdirected Request (DNS rebinding protection)
         req_host = urllib.request.Request(f"{base}/api/v1/health", headers={"Host": "evil.attacker.example"})
         try:
             urllib.request.urlopen(req_host, timeout=3)
-            raise AssertionError("Expected 403 for untrusted Host header")
+            raise AssertionError("Expected 421 for untrusted Host header")
         except urllib.error.HTTPError as exc:
-            assert exc.code == 403
+            assert exc.code == 421
+
+        # OPTIONS with untrusted Origin or Private-Network preflight blocked (403)
+        for bad_hdrs in (
+            {"Origin": "https://evil.example", "Access-Control-Request-Private-Network": "true"},
+            {"Origin": "https://evil.example"},
+            {"Origin": f"http://127.0.0.1:{port}", "Access-Control-Request-Private-Network": "true"},
+        ):
+            req_opt = urllib.request.Request(f"{base}/api/v1/health", method="OPTIONS", headers=bad_hdrs)
+            try:
+                urllib.request.urlopen(req_opt, timeout=3)
+                raise AssertionError(f"Expected 403 for OPTIONS headers={bad_hdrs}")
+            except urllib.error.HTTPError as exc:
+                assert exc.code == 403
+
+        # Trusted loopback OPTIONS succeeds 204
+        req_opt_ok = urllib.request.Request(
+            f"{base}/api/v1/health",
+            method="OPTIONS",
+            headers={"Origin": f"http://127.0.0.1:{port}"},
+        )
+        with urllib.request.urlopen(req_opt_ok, timeout=3) as resp:
+            assert resp.status == 204
 
         # Untrusted Origin on POST blocked (CSRF protection)
         req_csrf = urllib.request.Request(

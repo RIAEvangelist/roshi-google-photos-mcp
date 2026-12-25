@@ -192,7 +192,11 @@ def _make_handler(
             allow_lan = cfg.get("mode") == "intranet"
             host_hdr = self.headers.get("Host") or ""
             if not is_trusted_host_header(host_hdr, allow_lan=allow_lan):
-                self._send_json({"error": "Untrusted Host header blocked (DNS rebinding guard)."}, status=403)
+                self._send_json({"error": "Untrusted Host header blocked (DNS rebinding guard)."}, status=421)
+                return False
+            pna_req = (self.headers.get("Access-Control-Request-Private-Network") or "").strip().lower()
+            if pna_req == "true":
+                self._send_json({"error": "Private Network Access preflight blocked."}, status=403)
                 return False
             if is_mutation:
                 origin = self.headers.get("Origin") or self.headers.get("Referer") or ""
@@ -255,7 +259,7 @@ def _make_handler(
                 return {}
 
         def do_OPTIONS(self) -> None:  # noqa: N802
-            if not self._security_ok(is_mutation=False):
+            if not self._security_ok(is_mutation=True):
                 return
             self.send_response(204)
             self._send_common_headers()
