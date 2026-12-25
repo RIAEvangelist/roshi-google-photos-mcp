@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roshi-google-photos-mcp"
+version = "0.1.0"
+description = "100% local encrypted Google Photos & evidence media Safe Vault MCP — auto-imports photos and videos as taken with immutable SHA-256 chain of custody surviving device wipe or abuser deletion, Google Takeout + TWiN's Bridge + Watch Folder sync, CLI, and Studio dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "RIAEvangelist (Roshi)" },
+]
+keywords = [
+    "google-photos",
+    "safe-vault",
+    "evidence-preservation",
+    "sha256",
+    "fts5",
+    "encrypted-vault",
+    "digital-forensics",
+    "domestic-violence-protection",
+    "twin-bridge",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "hermes",
+    "antigravity",
+    "claude",
+    "codex",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "mcp>=1.6.0,<2",
+    "httpx>=0.27.0",
+    "cryptography>=42.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://riaevangelist.github.io/roshi-google-photos-mcp/"
+Documentation = "https://riaevangelist.github.io/roshi-google-photos-mcp/"
+Repository = "https://github.com/RIAEvangelist/roshi-google-photos-mcp"
+Issues = "https://github.com/RIAEvangelist/roshi-google-photos-mcp/issues"
+
+[project.scripts]
+roshi-google-photos-mcp = "photos_mcp.server:main"
+roshi-photos-cli = "photos_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["photos_mcp*"]

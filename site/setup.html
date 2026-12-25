@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Setup &amp; CLI — Roshi's Google Photos MCP</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand-link" href="index.html">
+      <img src="assets/logo.webp" alt="Roshi's Google Photos MCP emblem" />
+      <span data-i18n="brand">Roshi's Google Photos MCP</span>
+    </a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="index.html" data-i18n="nav_home">Overview</a>
+      <a href="capabilities.html" data-i18n="nav_caps">Capabilities</a>
+      <a href="security.html" data-i18n="nav_sec">Security &amp; Custody</a>
+      <a href="setup.html" aria-current="page" data-i18n="nav_setup">Setup &amp; CLI</a>
+      <select id="lang-select" aria-label="Language selector">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+    </nav>
+  </header>
+  <main id="main-content">
+    <article class="card">
+      <h1>Quick Start &amp; CLI Reference</h1>
+      <pre><code>pip install -e ".[dev]"
+roshi-photos-cli doctor
+roshi-photos-cli import-takeout "/path/to/Takeout/Google Photos"
+roshi-photos-cli watch add "/path/to/CameraSync" --label "Phone Camera"
+roshi-photos-cli verify
+roshi-photos-cli export --label "court-exhibit" --confirm
+roshi-photos-cli verify-bundle "/path/to/export"</code></pre>
+      <p>Storage lives strictly outside git repositories under <code>%LOCALAPPDATA%\TWiN\Roshi-MCP\google-photos\</code> (Windows) or <code>~/.local/share/TWiN/Roshi-MCP/google-photos/</code> (Linux), overridable via <code>ROSHI_GOOGLE_PHOTOS_HOME</code>.</p>
+    </article>
+  </main>
+  <footer class="site-footer"><span data-i18n="footer">Roshi's Google Photos MCP · 100% Local Encrypted Safe Vault · MIT Open Source</span></footer>
+</body>
+</html>

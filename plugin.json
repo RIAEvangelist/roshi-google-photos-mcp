@@ -1,0 +1,33 @@
+{
+  "name": "roshi-google-photos-mcp",
+  "displayName": "Roshi's Google Photos MCP",
+  "version": "0.1.0",
+  "description": "100% local encrypted Google Photos & evidence media Safe Vault MCP — auto-imports photos and videos as taken into a SHA-256 chain-of-custody Safe Vault surviving phone safety wipes or abuser deletion, supporting Google Photos OAuth/Picker, TWiN's Bridge MV3, Google Takeout, Watch Folders, CLI, and Studio dashboard.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-google-photos-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-google-photos-mcp",
+  "logo": "assets/logo.png",
+  "daemon": {
+    "port": 8827,
+    "hostname": "roshi.google-photos.local",
+    "health_path": "/api/v1/health",
+    "args": [
+      "-m",
+      "photos_mcp.cli",
+      "hosting",
+      "serve",
+      "--port",
+      "8827"
+    ]
+  },
+  "suggestedPrompts": [
+    "Run photos_doctor to check my Safe Vault encryption, storage paths, watch folders, and browser pairing",
+    "Import a folder or Google Takeout archive into the encrypted SHA-256 Safe Vault",
+    "Reconcile remote deletions and flag any items deleted from my Google Photos account for preservation proof",
+    "Verify Safe Vault SHA-256 integrity across all photos, videos, and chained custody events",
+    "Open Roshi's Google Photos Safe Vault Studio at https://roshi.google-photos.local/"
+  ]
+}

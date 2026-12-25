@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roshi-google-photos-mcp": {
+      "command": "python",
+      "args": ["bootstrap_mcp.py"]
+    }
+  }
+}

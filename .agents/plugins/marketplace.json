@@ -1,0 +1,10 @@
+{
+  "name": "roshi-google-photos-mcp",
+  "plugins": [
+    {
+      "name": "roshi-google-photos-mcp",
+      "source": "./",
+      "description": "100% local encrypted Google Photos & evidence media Safe Vault MCP surviving device wipe or abuser deletion."
+    }
+  ]
+}

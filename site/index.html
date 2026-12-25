@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roshi's Google Photos MCP — Encrypted Evidence Safe Vault</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand-link" href="index.html">
+      <img src="assets/logo.webp" alt="Roshi's Google Photos MCP emblem" />
+      <span data-i18n="brand">Roshi's Google Photos MCP</span>
+    </a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page" data-i18n="nav_home">Overview</a>
+      <a href="capabilities.html" data-i18n="nav_caps">Capabilities</a>
+      <a href="security.html" data-i18n="nav_sec">Security &amp; Custody</a>
+      <a href="setup.html" data-i18n="nav_setup">Setup &amp; CLI</a>
+      <label for="lang-select" style="position:absolute;left:-9999px">Language</label>
+      <select id="lang-select" aria-label="Language selector">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="zh">中文</option>
+        <option value="ar">العربية</option>
+        <option value="pt">Português</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero">
+      <div>
+        <h1 data-i18n="hero_title">Encrypted Evidence-Grade Safe Vault for Google Photos &amp; Videos</h1>
+        <p data-i18n="hero_desc">Automatically vaults photos and videos as they are taken with AES-256-GCM encryption and a chained SHA-256 custody ledger — surviving phone safety wipes or remote abuser deletions.</p>
+      </div>
+      <div>
+        <img src="assets/roshi-google-photos-mcp-header.webp" alt="Golden lotus and cryptographic prism shielding floating photo frames and filmstrip" />
+      </div>
+    </section>
+    <section class="grid" aria-label="Core Safe Vault benefits">
+      <article class="card">
+        <h2 data-i18n="card1_t">Survives Phone Wipes &amp; Remote Deletion</h2>
+        <p data-i18n="card1_d">Non-destructive retention guarantees vaulted originals, EXIF/GPS, and hashes remain safe even when wiped locally for safety or deleted from Google Photos.</p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="card2_t">AES-256-GCM + Chained Custody</h2>
+        <p data-i18n="card2_d">Every media item is sealed at rest with unique nonces, DPAPI or POSIX 0600 key protection, and linked SHA-256 custody_events.</p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="card3_t">4 Real Ingestion Pipelines</h2>
+        <p data-i18n="card3_d">Supports Official OAuth2/Picker sync, TWiN's Bridge live Chrome, offline Google Takeout sidecars, and real-time watch folders.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span data-i18n="footer">Roshi's Google Photos MCP · 100% Local Encrypted Safe Vault · MIT Open Source</span>
+  </footer>
+</body>
+</html>

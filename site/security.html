@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Custody — Roshi's Google Photos MCP</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand-link" href="index.html">
+      <img src="assets/logo.webp" alt="Roshi's Google Photos MCP emblem" />
+      <span data-i18n="brand">Roshi's Google Photos MCP</span>
+    </a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="index.html" data-i18n="nav_home">Overview</a>
+      <a href="capabilities.html" data-i18n="nav_caps">Capabilities</a>
+      <a href="security.html" aria-current="page" data-i18n="nav_sec">Security &amp; Custody</a>
+      <a href="setup.html" data-i18n="nav_setup">Setup &amp; CLI</a>
+      <select id="lang-select" aria-label="Language selector">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+    </nav>
+  </header>
+  <main id="main-content">
+    <article class="card">
+      <h1>Cryptographic Chain of Custody &amp; Survivor Safeguards</h1>
+      <ul>
+        <li><strong>AES-256-GCM Media Encryption:</strong> Each vaulted asset is sealed with a unique 96-bit nonce and Associated Authenticated Data (<code>media_id|sha256_original</code>).</li>
+        <li><strong>Non-Destructive Policy Invariant:</strong> <code>strict_non_destructive_vault</code> cannot be disabled by MCP agents; remote deletions only append custody proof and mark <code>deleted_remotely</code>.</li>
+        <li><strong>CLI-Lockable Privacy Policy:</strong> Run <code>roshi-photos-cli privacy lock</code> so MCP agents cannot loosen ignore filters, redaction rules, or export confirmations.</li>
+        <li><strong>Loopback &amp; Anti-CSRF Hardening:</strong> Studio HTTP validates <code>Host</code> and <code>Origin</code> headers, emits <code>X-Content-Type-Options: nosniff</code>, keeps Intranet QR access Bearer-authenticated, and disables Streamable HTTP <code>/mcp</code> unless explicitly enabled.</li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer"><span data-i18n="footer">Roshi's Google Photos MCP · 100% Local Encrypted Safe Vault · MIT Open Source</span></footer>
+</body>
+</html>

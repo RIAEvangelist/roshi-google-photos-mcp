@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.RIAEvangelist/roshi-google-photos-mcp",
+  "description": "100% local encrypted Google Photos & evidence media Safe Vault MCP — auto-imports photos and videos as taken with immutable SHA-256 chain of custody surviving device wipe or abuser deletion.",
+  "repository": {
+    "url": "https://github.com/RIAEvangelist/roshi-google-photos-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "roshi-google-photos-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

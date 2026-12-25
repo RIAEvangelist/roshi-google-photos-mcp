@@ -1,0 +1,7 @@
+{
+  "name": "roshi-google-photos-mcp",
+  "version": "0.1.0",
+  "description": "100% local encrypted Google Photos & evidence media Safe Vault MCP surviving device wipe or abuser deletion.",
+  "author": { "name": "RIAEvangelist (Roshi)" },
+  "license": "MIT"
+}
